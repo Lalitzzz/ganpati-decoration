@@ -1,65 +1,367 @@
-import Image from "next/image";
-
+"use client"
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
+    <>
+      {/* Hero Section - Your existing code */}
+      <div className="relative bg-gradient-to-r from-black via-gray-900 to-black text-white flex items-center py-20 overflow-hidden">
+
+        {/* Animated Light Beams */}
+        <div className="absolute inset-0 overflow-hidden">
+          {/* Moving spotlights */}
+          <div className="absolute top-10 left-1/4 w-64 h-64 bg-yellow-500 rounded-full opacity-20 blur-3xl animate-pulse-slow"></div>
+          <div className="absolute bottom-10 right-1/3 w-80 h-80 bg-blue-500 rounded-full opacity-10 blur-3xl animate-bounce-slow"></div>
+          <div className="absolute top-1/3 right-1/4 w-48 h-48 bg-purple-500 rounded-full opacity-15 blur-3xl animate-float"></div>
+
+          {/* Twinkling lights */}
+          <div className="absolute top-1/4 left-10 w-4 h-4 bg-white rounded-full animate-twinkle"></div>
+          <div className="absolute top-10 right-20 w-3 h-3 bg-yellow-300 rounded-full animate-twinkle-delay"></div>
+          <div className="absolute bottom-1/3 left-1/3 w-2 h-2 bg-white rounded-full animate-twinkle-delay-2"></div>
+          <div className="absolute top-1/2 right-1/2 w-3 h-3 bg-blue-300 rounded-full animate-twinkle"></div>
+
+          {/* Sound wave animation */}
+          <div className="absolute bottom-0 left-0 right-0 h-20 flex justify-center items-end">
+            {[...Array(15)].map((_, i) => (
+              <div
+                key={i}
+                className="mx-1 w-2 bg-gradient-to-t from-yellow-400 to-transparent rounded-t-lg"
+                style={{
+                  height: `${Math.random() * 40 + 10}px`,
+                  animation: `soundWave 1.5s ease-in-out infinite`,
+                  animationDelay: `${i * 0.1}s`
+                }}
+              ></div>
+            ))}
+          </div>
+        </div>
+
+        <div className="max-w-5xl mx-auto px-6 text-center relative z-10">
+          {/* Title with flickering effect */}
+          <h1 className="text-5xl md:text-6xl font-bold text-yellow-400 mb-6 animate-glow">
+            Light Decoration & Sound Services
+            {/* Title highlight effect */}
+            <span className="block w-1/2 mx-auto h-1 bg-gradient-to-r from-transparent via-yellow-500 to-transparent mt-4 animate-pulse"></span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          {/* Text with fade-in animation */}
+          <p className="text-lg md:text-xl mb-8 animate-fadeIn">
+            We provide premium light decoration, DJ floor, sound systems,
+            generators and spiritual event services for marriages,
+            parties and religious events.
           </p>
+
+          {/* Button with hover animation */}
+          <button className="relative bg-yellow-400 text-black px-8 py-4 rounded-lg font-semibold text-lg hover:bg-yellow-300 transform hover:scale-105 transition-all duration-300 animate-pulse-button shadow-[0_0_20px_rgba(250,204,21,0.5)] hover:shadow-[0_0_30px_rgba(250,204,21,0.8)]">
+            <span className="relative z-10">Explore Our Services</span>
+            {/* Button glow effect */}
+            <div className="absolute inset-0 bg-yellow-400 rounded-lg blur opacity-70 animate-ping-slow"></div>
+          </button>
+
+          {/* Decorative elements */}
+          <div className="mt-16 flex justify-center space-x-8">
+            <div className="flex items-center text-sm">
+              <div className="w-3 h-3 bg-green-500 rounded-full mr-2 animate-pulse"></div>
+              <span>Light Decorations</span>
+            </div>
+            <div className="flex items-center text-sm">
+              <div className="w-3 h-3 bg-blue-500 rounded-full mr-2 animate-bounce"></div>
+              <span>Sound Systems</span>
+            </div>
+            <div className="flex items-center text-sm">
+              <div className="w-3 h-3 bg-purple-500 rounded-full mr-2 animate-pulse"></div>
+              <span>DJ Services</span>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </div>
+
+      {/* New Gallery/Services Section */}
+      <div className="bg-gradient-to-b from-gray-900 to-black text-white py-20 px-6">
+        <div className="max-w-7xl mx-auto">
+          {/* Section Title */}
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-yellow-400 mb-4 animate-glow">
+              Our Work Gallery
+            </h2>
+            <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
+              Explore our premium light decorations, generator setups, and sound systems
+              that have illuminated countless celebrations
+            </p>
+            <div className="w-32 h-1 bg-gradient-to-r from-transparent via-yellow-500 to-transparent mx-auto mt-6 animate-pulse"></div>
+          </div>
+
+          {/* Category Tabs */}
+          {/* Category Tabs - Updated for mobile */}
+          <div className="flex flex-wrap justify-center gap-3 mb-12 px-4">
+            <button className="px-4 py-2 md:px-6 md:py-3 bg-yellow-500 text-black font-semibold rounded-lg hover:bg-yellow-400 transition-all duration-300 transform hover:scale-105 shadow-lg whitespace-nowrap text-sm md:text-base">
+              All Services
+            </button>
+            <button className="px-4 py-2 md:px-6 md:py-3 bg-gray-800 text-white font-semibold rounded-lg hover:bg-gray-700 transition-all duration-300 hover:shadow-lg whitespace-nowrap text-sm md:text-base">
+              Light Decoration
+            </button>
+            <button className="px-4 py-2 md:px-6 md:py-3 bg-gray-800 text-white font-semibold rounded-lg hover:bg-gray-700 transition-all duration-300 hover:shadow-lg whitespace-nowrap text-sm md:text-base">
+              Generators
+            </button>
+            <button className="px-4 py-2 md:px-6 md:py-3 bg-gray-800 text-white font-semibold rounded-lg hover:bg-gray-700 transition-all duration-300 hover:shadow-lg whitespace-nowrap text-sm md:text-base">
+              Sound Systems
+            </button>
+          </div>
+
+          {/* Image Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            {/* Light Decoration Images */}
+            <div className="group relative overflow-hidden rounded-2xl shadow-2xl transform transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(250,204,21,0.3)]">
+              <div className="aspect-w-16 aspect-h-12 bg-gradient-to-br from-purple-900 to-blue-800 rounded-2xl flex items-center justify-center">
+                {/* Placeholder for Light Decoration 1 */}
+                <div className="text-center p-8">
+                  <div className="aspect-w-16 aspect-h-12 relative rounded-2xl overflow-hidden">
+                    <img
+                      src="/o3b.jpg"
+                      alt="Light Decoration"
+                      className="w-full h-full object-cover"
+                    />
+                    {/* Keep the overlay div for hover effect */}
+                  </div>
+                  <h3 className="text-2xl font-bold mb-2">Wedding Stage Lights</h3>
+                  <p className="text-gray-300">Royal wedding stage with premium lighting</p>
+                </div>
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end">
+                <div className="p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                  <h3 className="text-xl font-bold mb-2">Golden Wedding Setup</h3>
+                  <p className="text-gray-300">Complete stage lighting with chandeliers</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="group relative overflow-hidden rounded-2xl shadow-2xl transform transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(250,204,21,0.3)]">
+              <div className="aspect-w-16 aspect-h-12 bg-gradient-to-br from-pink-900 to-red-800 rounded-2xl flex items-center justify-center">
+                {/* Placeholder for Light Decoration 2 */}
+                <div className="text-center p-8">
+                  <div className="aspect-w-16 aspect-h-12 relative rounded-2xl overflow-hidden">
+                    <img
+                      src="/garden.jpeg"
+                      alt="Light Decoration"
+                      className="w-full h-full object-cover"
+                    />
+                    {/* Keep the overlay div for hover effect */}
+                  </div>
+                  <h3 className="text-2xl font-bold mb-2">Garden Party Lights</h3>
+                  <p className="text-gray-300">Outdoor fairy light decorations</p>
+                </div>
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end">
+                <div className="p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                  <h3 className="text-xl font-bold mb-2">Garden Lighting</h3>
+                  <p className="text-gray-300">Fairy lights and hanging decorations</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Generator Images */}
+            <div className="group relative overflow-hidden rounded-2xl shadow-2xl transform transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(250,204,21,0.3)]">
+              <div className="aspect-w-16 aspect-h-12 bg-gradient-to-br from-yellow-900 to-orange-800 rounded-2xl flex items-center justify-center">
+                {/* Placeholder for Generator 1 */}
+                <div className="text-center p-8">
+                  <div className="aspect-w-16 aspect-h-12 relative rounded-2xl overflow-hidden">
+                    <img
+                      src="/gena.jpeg"
+                      alt="Light Decoration"
+                      className="w-full h-full object-cover"
+                    />
+                    {/* Keep the overlay div for hover effect */}
+                  </div>
+                  <h3 className="text-2xl font-bold mb-2">62.5 KVA Generator</h3>
+                  <p className="text-gray-300">Heavy duty power backup solution</p>
+                </div>
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end">
+                <div className="p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                  <h3 className="text-xl font-bold mb-2">Industrial Generator</h3>
+                  <p className="text-gray-300">For large events and weddings</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="group relative overflow-hidden rounded-2xl shadow-2xl transform transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(250,204,21,0.3)]">
+              <div className="aspect-w-16 aspect-h-12 bg-gradient-to-br from-green-900 to-emerald-800 rounded-2xl flex items-center justify-center">
+                {/* Placeholder for Generator 2 */}
+                <div className="text-center p-8">
+                  <div className="aspect-w-16 aspect-h-12 relative rounded-2xl overflow-hidden">
+                    <img
+                      src="/h42b.jpg"
+                      alt="Light Decoration"
+                      className="w-full h-full object-cover"
+                    />
+                    {/* Keep the overlay div for hover effect */}
+                  </div>
+                  <h3 className="text-2xl font-bold mb-2">House Decoration</h3>
+                  <p className="text-gray-300">Light house decoration</p>
+                </div>
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end">
+                <div className="p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                  <h3 className="text-xl font-bold mb-2">24*7 lighting</h3>
+                  <p className="text-gray-300">For outdoor events and parties</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Sound System Images */}
+            <div className="group relative overflow-hidden rounded-2xl shadow-2xl transform transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(250,204,21,0.3)]">
+              <div className="aspect-w-16 aspect-h-12 bg-gradient-to-br from-blue-900 to-indigo-800 rounded-2xl flex items-center justify-center">
+                {/* Placeholder for Sound System 1 */}
+                <div className="text-center p-8">
+                  <div className="aspect-w-16 aspect-h-12 relative rounded-2xl overflow-hidden">
+                    <img
+                      src="/djfloor.jpg"
+                      alt="Light Decoration"
+                      className="w-full h-full object-cover"
+                    />
+                    {/* Keep the overlay div for hover effect */}
+                  </div>
+                  <h3 className="text-2xl font-bold mb-2">Professional DJ Setup</h3>
+                  <p className="text-gray-300">Complete DJ console with speakers</p>
+                </div>
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end">
+                <div className="p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                  <h3 className="text-xl font-bold mb-2">DJ Sound System</h3>
+                  <p className="text-gray-300">Professional grade audio setup</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="group relative overflow-hidden rounded-2xl shadow-2xl transform transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(250,204,21,0.3)]">
+              <div className="aspect-w-16 aspect-h-12 bg-gradient-to-br from-cyan-900 to-teal-800 rounded-2xl flex items-center justify-center">
+                {/* Placeholder for Sound System 2 */}
+                <div className="text-center p-8">
+                  <div className="aspect-w-16 aspect-h-12 relative rounded-2xl overflow-hidden">
+                    <img
+                      src="/sound.jpeg"
+                      alt="Light Decoration"
+                      className="w-full h-full object-cover"
+                    />
+                    {/* Keep the overlay div for hover effect */}
+                  </div>
+                  <h3 className="text-2xl font-bold mb-2">Concert Sound System</h3>
+                  <p className="text-gray-300">Large venue professional audio</p>
+                </div>
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end">
+                <div className="p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                  <h3 className="text-xl font-bold mb-2">Concert Audio</h3>
+                  <p className="text-gray-300">For large gatherings and concerts</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* View More Button */}
+          <div className="text-center mt-16">
+            <button className="group relative px-8 py-4 bg-transparent border-2 border-yellow-500 text-yellow-400 rounded-lg font-semibold text-lg hover:bg-yellow-500 hover:text-black transition-all duration-300 transform hover:scale-105">
+              <span className="relative z-10">View All Projects</span>
+              <div className="absolute inset-0 bg-yellow-500 rounded-lg blur opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+            </button>
+          </div>
         </div>
-      </main>
-    </div>
+      </div>
+
+      {/* Add custom animation styles */}
+      <style jsx>{`
+        @keyframes pulse-slow {
+          0%, 100% { opacity: 0.2; }
+          50% { opacity: 0.4; }
+        }
+        
+        @keyframes bounce-slow {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes float {
+          0%, 100% { transform: translateY(0) translateX(0); }
+          33% { transform: translateY(-10px) translateX(10px); }
+          66% { transform: translateY(5px) translateX(-10px); }
+        }
+        
+        @keyframes twinkle {
+          0%, 100% { opacity: 0.3; }
+          50% { opacity: 1; }
+        }
+        
+        @keyframes twinkle-delay {
+          0%, 100% { opacity: 0.2; }
+          50% { opacity: 0.8; }
+        }
+        
+        @keyframes twinkle-delay-2 {
+          0%, 100% { opacity: 0.4; }
+          50% { opacity: 0.9; }
+        }
+        
+        @keyframes soundWave {
+          0%, 100% { height: 10px; opacity: 0.5; }
+          50% { height: 40px; opacity: 1; }
+        }
+        
+        @keyframes glow {
+          0%, 100% { text-shadow: 0 0 10px rgba(250, 204, 21, 0.7); }
+          50% { text-shadow: 0 0 20px rgba(250, 204, 21, 1), 0 0 30px rgba(250, 204, 21, 0.5); }
+        }
+        
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes ping-slow {
+          0% { transform: scale(1); opacity: 0.7; }
+          100% { transform: scale(1.5); opacity: 0; }
+        }
+        
+        .animate-pulse-slow {
+          animation: pulse-slow 4s ease-in-out infinite;
+        }
+        
+        .animate-bounce-slow {
+          animation: bounce-slow 6s ease-in-out infinite;
+        }
+        
+        .animate-float {
+          animation: float 8s ease-in-out infinite;
+        }
+        
+        .animate-twinkle {
+          animation: twinkle 3s ease-in-out infinite;
+        }
+        
+        .animate-twinkle-delay {
+          animation: twinkle-delay 4s ease-in-out infinite;
+          animation-delay: 1s;
+        }
+        
+        .animate-twinkle-delay-2 {
+          animation: twinkle-delay-2 5s ease-in-out infinite;
+          animation-delay: 2s;
+        }
+        
+        .animate-glow {
+          animation: glow 3s ease-in-out infinite;
+        }
+        
+        .animate-fadeIn {
+          animation: fadeIn 1.5s ease-out forwards;
+        }
+        
+        .animate-pulse-button {
+          animation: pulse-slow 2s ease-in-out infinite;
+        }
+        
+        .animate-ping-slow {
+          animation: ping-slow 2s ease-out infinite;
+        }
+      `}</style>
+    </>
   );
 }
