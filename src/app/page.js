@@ -1,5 +1,104 @@
 "use client"
+import { useLanguage } from "./context/LanguageContext";
+
+const pageText = {
+  en: {
+    heroTitle: "Light Decoration & Sound Services",
+    heroDescription: "We provide premium light decoration, DJ floor, sound systems, generators and spiritual event services for marriages, parties and religious events.",
+    exploreBtn: "Explore Our Services",
+    lightDecor: "Light Decorations",
+    soundSystems: "Sound Systems",
+    djServices: "DJ Services",
+    
+    // Gallery section
+    galleryTitle: "Our Work Gallery",
+    galleryDescription: "Explore our premium light decorations, generator setups, and sound systems that have illuminated countless celebrations",
+    allServices: "All Services",
+    lightDecoration: "Light Decoration",
+    generators: "Generators",
+    soundSystems: "Sound Systems",
+    
+    // Image titles and descriptions
+    weddingStage: "Wedding Stage Lights",
+    weddingDesc: "Royal wedding stage with premium lighting",
+    gardenParty: "Garden Party Lights",
+    gardenDesc: "Outdoor fairy light decorations",
+    generator62: "62.5 KVA Generator",
+    generatorDesc: "Heavy duty power backup solution",
+    houseDeco: "House Decoration",
+    houseDesc: "Light house decoration",
+    djSetup: "Professional DJ Setup",
+    djDesc: "Complete DJ console with speakers",
+    concertSound: "Concert Sound System",
+    concertDesc: "Large venue professional audio",
+    
+    // Hover texts
+    goldenWedding: "Golden Wedding Setup",
+    goldenDesc: "Complete stage lighting with chandeliers",
+    gardenLighting: "Garden Lighting",
+    gardenHoverDesc: "Fairy lights and hanging decorations",
+    industrialGen: "Industrial Generator",
+    industrialDesc: "For large events and weddings",
+    hourLighting: "24*7 lighting",
+    hourDesc: "For outdoor events and parties",
+    djSound: "DJ Sound System",
+    djHoverDesc: "Professional grade audio setup",
+    concertAudio: "Concert Audio",
+    concertHoverDesc: "For large gatherings and concerts",
+    
+    viewProjects: "View All Projects"
+  },
+  hi: {
+    heroTitle: "लाइट सजावट और साउंड सेवाएं",
+    heroDescription: "हम शादियों, पार्टियों और धार्मिक कार्यक्रमों के लिए प्रीमियम लाइट डेकोरेशन, डीजे फ्लोर, साउंड सिस्टम, जनरेटर और आध्यात्मिक कार्यक्रम सेवाएं प्रदान करते हैं।",
+    exploreBtn: "हमारी सेवाएं देखें",
+    lightDecor: "लाइट सजावट",
+    soundSystems: "साउंड सिस्टम",
+    djServices: "डीजे सेवाएं",
+    
+    // Gallery section
+    galleryTitle: "हमारे कार्यों की गैलरी",
+    galleryDescription: "हमारी प्रीमियम लाइट डेकोरेशन, जनरेटर सेटअप और साउंड सिस्टम की खोज करें जिन्होंने अनगिनत उत्सवों को रोशन किया है",
+    allServices: "सभी सेवाएं",
+    lightDecoration: "लाइट सजावट",
+    generators: "जनरेटर",
+    soundSystems: "साउंड सिस्टम",
+    
+    // Image titles and descriptions
+    weddingStage: "शादी का मंच प्रकाश",
+    weddingDesc: "प्रीमियम लाइटिंग के साथ शाही शादी का मंच",
+    gardenParty: "गार्डन पार्टी लाइट्स",
+    gardenDesc: "आउटडोर फेयरी लाइट सजावट",
+    generator62: "62.5 केवीए जनरेटर",
+    generatorDesc: "भारी शक्ति बैकअप समाधान",
+    houseDeco: "घर की सजावट",
+    houseDesc: "हल्की घर सजावट",
+    djSetup: "पेशेवर डीजे सेटअप",
+    djDesc: "स्पीकर के साथ पूर्ण डीजे कंसोल",
+    concertSound: "कॉन्सर्ट साउंड सिस्टम",
+    concertDesc: "बड़े वेन्यू के लिए पेशेवर ऑडियो",
+    
+    // Hover texts
+    goldenWedding: "गोल्डन वेडिंग सेटअप",
+    goldenDesc: "झाड़ फानूस के साथ पूर्ण मंच प्रकाश व्यवस्था",
+    gardenLighting: "गार्डन लाइटिंग",
+    gardenHoverDesc: "फेयरी लाइट्स और लटकती सजावट",
+    industrialGen: "औद्योगिक जनरेटर",
+    industrialDesc: "बड़े कार्यक्रमों और शादियों के लिए",
+    hourLighting: "24*7 प्रकाश व्यवस्था",
+    hourDesc: "आउटडोर कार्यक्रमों और पार्टियों के लिए",
+    djSound: "डीजे साउंड सिस्टम",
+    djHoverDesc: "पेशेवर ग्रेड ऑडियो सेटअप",
+    concertAudio: "कॉन्सर्ट ऑडियो",
+    concertHoverDesc: "बड़े समारोहों और संगीत समारोहों के लिए",
+    
+    viewProjects: "सभी प्रोजेक्ट देखें"
+  }
+};
+
 export default function Home() {
+  const { language } = useLanguage();
+
   return (
     <>
       {/* Hero Section - Your existing code */}
@@ -37,21 +136,19 @@ export default function Home() {
         <div className="max-w-5xl mx-auto px-6 text-center relative z-10">
           {/* Title with flickering effect */}
           <h1 className="text-5xl md:text-6xl font-bold text-yellow-400 mb-6 animate-glow">
-            Light Decoration & Sound Services
+            {pageText[language].heroTitle}
             {/* Title highlight effect */}
             <span className="block w-1/2 mx-auto h-1 bg-gradient-to-r from-transparent via-yellow-500 to-transparent mt-4 animate-pulse"></span>
           </h1>
 
           {/* Text with fade-in animation */}
           <p className="text-lg md:text-xl mb-8 animate-fadeIn">
-            We provide premium light decoration, DJ floor, sound systems,
-            generators and spiritual event services for marriages,
-            parties and religious events.
+            {pageText[language].heroDescription}
           </p>
 
           {/* Button with hover animation */}
           <button className="relative bg-yellow-400 text-black px-8 py-4 rounded-lg font-semibold text-lg hover:bg-yellow-300 transform hover:scale-105 transition-all duration-300 animate-pulse-button shadow-[0_0_20px_rgba(250,204,21,0.5)] hover:shadow-[0_0_30px_rgba(250,204,21,0.8)]">
-            <span className="relative z-10">Explore Our Services</span>
+            <span className="relative z-10">{pageText[language].exploreBtn}</span>
             {/* Button glow effect */}
             <div className="absolute inset-0 bg-yellow-400 rounded-lg blur opacity-70 animate-ping-slow"></div>
           </button>
@@ -60,15 +157,15 @@ export default function Home() {
           <div className="mt-16 flex justify-center space-x-8">
             <div className="flex items-center text-sm">
               <div className="w-3 h-3 bg-green-500 rounded-full mr-2 animate-pulse"></div>
-              <span>Light Decorations</span>
+              <span>{pageText[language].lightDecor}</span>
             </div>
             <div className="flex items-center text-sm">
               <div className="w-3 h-3 bg-blue-500 rounded-full mr-2 animate-bounce"></div>
-              <span>Sound Systems</span>
+              <span>{pageText[language].soundSystems}</span>
             </div>
             <div className="flex items-center text-sm">
               <div className="w-3 h-3 bg-purple-500 rounded-full mr-2 animate-pulse"></div>
-              <span>DJ Services</span>
+              <span>{pageText[language].djServices}</span>
             </div>
           </div>
         </div>
@@ -80,11 +177,10 @@ export default function Home() {
           {/* Section Title */}
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-yellow-400 mb-4 animate-glow">
-              Our Work Gallery
+              {pageText[language].galleryTitle}
             </h2>
             <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
-              Explore our premium light decorations, generator setups, and sound systems
-              that have illuminated countless celebrations
+              {pageText[language].galleryDescription}
             </p>
             <div className="w-32 h-1 bg-gradient-to-r from-transparent via-yellow-500 to-transparent mx-auto mt-6 animate-pulse"></div>
           </div>
@@ -93,16 +189,16 @@ export default function Home() {
           {/* Category Tabs - Updated for mobile */}
           <div className="flex flex-wrap justify-center gap-3 mb-12 px-4">
             <button className="px-4 py-2 md:px-6 md:py-3 bg-yellow-500 text-black font-semibold rounded-lg hover:bg-yellow-400 transition-all duration-300 transform hover:scale-105 shadow-lg whitespace-nowrap text-sm md:text-base">
-              All Services
+              {pageText[language].allServices}
             </button>
             <button className="px-4 py-2 md:px-6 md:py-3 bg-gray-800 text-white font-semibold rounded-lg hover:bg-gray-700 transition-all duration-300 hover:shadow-lg whitespace-nowrap text-sm md:text-base">
-              Light Decoration
+              {pageText[language].lightDecoration}
             </button>
             <button className="px-4 py-2 md:px-6 md:py-3 bg-gray-800 text-white font-semibold rounded-lg hover:bg-gray-700 transition-all duration-300 hover:shadow-lg whitespace-nowrap text-sm md:text-base">
-              Generators
+              {pageText[language].generators}
             </button>
             <button className="px-4 py-2 md:px-6 md:py-3 bg-gray-800 text-white font-semibold rounded-lg hover:bg-gray-700 transition-all duration-300 hover:shadow-lg whitespace-nowrap text-sm md:text-base">
-              Sound Systems
+              {pageText[language].soundSystems}
             </button>
           </div>
 
@@ -122,14 +218,14 @@ export default function Home() {
                     />
                     {/* Keep the overlay div for hover effect */}
                   </div>
-                  <h3 className="text-2xl font-bold mb-2">Wedding Stage Lights</h3>
-                  <p className="text-gray-300">Royal wedding stage with premium lighting</p>
+                  <h3 className="text-2xl font-bold mb-2">{pageText[language].weddingStage}</h3>
+                  <p className="text-gray-300">{pageText[language].weddingDesc}</p>
                 </div>
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end">
                 <div className="p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                  <h3 className="text-xl font-bold mb-2">Golden Wedding Setup</h3>
-                  <p className="text-gray-300">Complete stage lighting with chandeliers</p>
+                  <h3 className="text-xl font-bold mb-2">{pageText[language].goldenWedding}</h3>
+                  <p className="text-gray-300">{pageText[language].goldenDesc}</p>
                 </div>
               </div>
             </div>
@@ -146,14 +242,14 @@ export default function Home() {
                     />
                     {/* Keep the overlay div for hover effect */}
                   </div>
-                  <h3 className="text-2xl font-bold mb-2">Garden Party Lights</h3>
-                  <p className="text-gray-300">Outdoor fairy light decorations</p>
+                  <h3 className="text-2xl font-bold mb-2">{pageText[language].gardenParty}</h3>
+                  <p className="text-gray-300">{pageText[language].gardenDesc}</p>
                 </div>
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end">
                 <div className="p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                  <h3 className="text-xl font-bold mb-2">Garden Lighting</h3>
-                  <p className="text-gray-300">Fairy lights and hanging decorations</p>
+                  <h3 className="text-xl font-bold mb-2">{pageText[language].gardenLighting}</h3>
+                  <p className="text-gray-300">{pageText[language].gardenHoverDesc}</p>
                 </div>
               </div>
             </div>
@@ -171,14 +267,14 @@ export default function Home() {
                     />
                     {/* Keep the overlay div for hover effect */}
                   </div>
-                  <h3 className="text-2xl font-bold mb-2">62.5 KVA Generator</h3>
-                  <p className="text-gray-300">Heavy duty power backup solution</p>
+                  <h3 className="text-2xl font-bold mb-2">{pageText[language].generator62}</h3>
+                  <p className="text-gray-300">{pageText[language].generatorDesc}</p>
                 </div>
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end">
                 <div className="p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                  <h3 className="text-xl font-bold mb-2">Industrial Generator</h3>
-                  <p className="text-gray-300">For large events and weddings</p>
+                  <h3 className="text-xl font-bold mb-2">{pageText[language].industrialGen}</h3>
+                  <p className="text-gray-300">{pageText[language].industrialDesc}</p>
                 </div>
               </div>
             </div>
@@ -195,14 +291,14 @@ export default function Home() {
                     />
                     {/* Keep the overlay div for hover effect */}
                   </div>
-                  <h3 className="text-2xl font-bold mb-2">House Decoration</h3>
-                  <p className="text-gray-300">Light house decoration</p>
+                  <h3 className="text-2xl font-bold mb-2">{pageText[language].houseDeco}</h3>
+                  <p className="text-gray-300">{pageText[language].houseDesc}</p>
                 </div>
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end">
                 <div className="p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                  <h3 className="text-xl font-bold mb-2">24*7 lighting</h3>
-                  <p className="text-gray-300">For outdoor events and parties</p>
+                  <h3 className="text-xl font-bold mb-2">{pageText[language].hourLighting}</h3>
+                  <p className="text-gray-300">{pageText[language].hourDesc}</p>
                 </div>
               </div>
             </div>
@@ -220,14 +316,14 @@ export default function Home() {
                     />
                     {/* Keep the overlay div for hover effect */}
                   </div>
-                  <h3 className="text-2xl font-bold mb-2">Professional DJ Setup</h3>
-                  <p className="text-gray-300">Complete DJ console with speakers</p>
+                  <h3 className="text-2xl font-bold mb-2">{pageText[language].djSetup}</h3>
+                  <p className="text-gray-300">{pageText[language].djDesc}</p>
                 </div>
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end">
                 <div className="p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                  <h3 className="text-xl font-bold mb-2">DJ Sound System</h3>
-                  <p className="text-gray-300">Professional grade audio setup</p>
+                  <h3 className="text-xl font-bold mb-2">{pageText[language].djSound}</h3>
+                  <p className="text-gray-300">{pageText[language].djHoverDesc}</p>
                 </div>
               </div>
             </div>
@@ -244,14 +340,14 @@ export default function Home() {
                     />
                     {/* Keep the overlay div for hover effect */}
                   </div>
-                  <h3 className="text-2xl font-bold mb-2">Concert Sound System</h3>
-                  <p className="text-gray-300">Large venue professional audio</p>
+                  <h3 className="text-2xl font-bold mb-2">{pageText[language].concertSound}</h3>
+                  <p className="text-gray-300">{pageText[language].concertDesc}</p>
                 </div>
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end">
                 <div className="p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                  <h3 className="text-xl font-bold mb-2">Concert Audio</h3>
-                  <p className="text-gray-300">For large gatherings and concerts</p>
+                  <h3 className="text-xl font-bold mb-2">{pageText[language].concertAudio}</h3>
+                  <p className="text-gray-300">{pageText[language].concertHoverDesc}</p>
                 </div>
               </div>
             </div>
@@ -260,7 +356,7 @@ export default function Home() {
           {/* View More Button */}
           <div className="text-center mt-16">
             <button className="group relative px-8 py-4 bg-transparent border-2 border-yellow-500 text-yellow-400 rounded-lg font-semibold text-lg hover:bg-yellow-500 hover:text-black transition-all duration-300 transform hover:scale-105">
-              <span className="relative z-10">View All Projects</span>
+              <span className="relative z-10">{pageText[language].viewProjects}</span>
               <div className="absolute inset-0 bg-yellow-500 rounded-lg blur opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
             </button>
           </div>

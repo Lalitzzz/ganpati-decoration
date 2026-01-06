@@ -1,5 +1,125 @@
 "use client"
 import { useState } from 'react';
+import { useLanguage } from "../context/LanguageContext";
+
+const contactText = {
+  en: {
+    pageTitle: "Contact Us",
+    getInTouch: "Get in Touch",
+    contactInfo: [
+      {
+        icon: "📞",
+        title: "Phone Numbers",
+        details: ["+919413928862"],
+        color: "blue"
+      },
+      {
+        icon: "✉️",
+        title: "Email Address",
+        details: ["sureshsingh3413@gmail.com"],
+        color: "yellow"
+      },
+      {
+        icon: "📍",
+        title: "Office Address",
+        details: ["Nokha Jodha, Teh - jayal, Dist - Nagaur, Rajasthan, Pincode - 341023"],
+        color: "purple"
+      },
+      {
+        icon: "⏰",
+        title: "Working Hours",
+        details: ["Monday - Sunday: 24/7", "Emergency Support Available"],
+        color: "green"
+      }
+    ],
+    whatsappButton: "Instant WhatsApp Support",
+    whatsappDescription: "Click to chat directly on WhatsApp",
+    formTitle: "Send Us a Message",
+    nameLabel: "Your Name *",
+    namePlaceholder: "Enter your full name",
+    emailLabel: "Email Address *",
+    emailPlaceholder: "Enter your email",
+    phoneLabel: "Phone Number *",
+    phonePlaceholder: "Enter your phone number",
+    eventTypeLabel: "Type of Event *",
+    eventOptions: [
+      { value: "", label: "Select event type" },
+      { value: "Wedding", label: "Wedding" },
+      { value: "Birthday Party", label: "Birthday Party" },
+      { value: "Corporate Event", label: "Corporate Event" },
+      { value: "Bhagwat Katha/Ramayan Path", label: "Bhagwat Katha/Ramayan Path" },
+      { value: "Other", label: "Other" }
+    ],
+    messageLabel: "Your Message *",
+    messagePlaceholder: "Tell us about your event requirements...",
+    submitButton: "Send via WhatsApp",
+    submitNote: "Form data will be sent to WhatsApp for quick response",
+    serviceAreasTitle: "Service Areas",
+    areas: ['Jayal', 'Didwana', 'Navi Nagaur', 'Nokha Jodha', 'Ladunun', 'Nimbi-Jodha', 'Degana', 'All Nagaur cities and villages'],
+    emergencyTitle: "24/7 Emergency Support",
+    emergencyPhone: "Click to call: +91 9828928862",
+    whatsappTooltip: "Chat on WhatsApp",
+    initialWhatsappMessage: "Hello! I'm interested in your services. Please provide more information."
+  },
+  hi: {
+    pageTitle: "हमसे संपर्क करें",
+    getInTouch: "संपर्क करें",
+    contactInfo: [
+      {
+        icon: "📞",
+        title: "फोन नंबर",
+        details: ["+919413928862"],
+        color: "blue"
+      },
+      {
+        icon: "✉️",
+        title: "ईमेल पता",
+        details: ["sureshsingh3413@gmail.com"],
+        color: "yellow"
+      },
+      {
+        icon: "📍",
+        title: "कार्यालय का पता",
+        details: ["नोखा जोधा, तहसील - जयल, जिला - नागौर, राजस्थान, पिनकोड - 341023"],
+        color: "purple"
+      },
+      {
+        icon: "⏰",
+        title: "कार्य समय",
+        details: ["सोमवार - रविवार: 24/7", "आपातकालीन समर्थन उपलब्ध"],
+        color: "green"
+      }
+    ],
+    whatsappButton: "तत्काल व्हाट्सएप समर्थन",
+    whatsappDescription: "सीधे व्हाट्सएप पर चैट करने के लिए क्लिक करें",
+    formTitle: "हमें संदेश भेजें",
+    nameLabel: "आपका नाम *",
+    namePlaceholder: "अपना पूरा नाम दर्ज करें",
+    emailLabel: "ईमेल पता *",
+    emailPlaceholder: "अपना ईमेल दर्ज करें",
+    phoneLabel: "फोन नंबर *",
+    phonePlaceholder: "अपना फोन नंबर दर्ज करें",
+    eventTypeLabel: "कार्यक्रम का प्रकार *",
+    eventOptions: [
+      { value: "", label: "कार्यक्रम प्रकार चुनें" },
+      { value: "Wedding", label: "शादी" },
+      { value: "Birthday Party", label: "जन्मदिन पार्टी" },
+      { value: "Corporate Event", label: "कॉर्पोरेट कार्यक्रम" },
+      { value: "Bhagwat Katha/Ramayan Path", label: "भागवत कथा/रामायण पाठ" },
+      { value: "Other", label: "अन्य" }
+    ],
+    messageLabel: "आपका संदेश *",
+    messagePlaceholder: "अपनी इवेंट आवश्यकताओं के बारे में हमें बताएं...",
+    submitButton: "व्हाट्सएप के माध्यम से भेजें",
+    submitNote: "त्वरित प्रतिक्रिया के लिए फॉर्म डेटा व्हाट्सएप पर भेजा जाएगा",
+    serviceAreasTitle: "सेवा क्षेत्र",
+    areas: ['जयल', 'दीदवाना', 'नवी नागौर', 'नोखा जोधा', 'लाडनूं', 'निम्बी-जोधा', 'डेगाना', 'सभी नागौर शहर और गांव'],
+    emergencyTitle: "24/7 आपातकालीन समर्थन",
+    emergencyPhone: "कॉल करने के लिए क्लिक करें: +91 9828928862",
+    whatsappTooltip: "व्हाट्सएप पर चैट करें",
+    initialWhatsappMessage: "नमस्ते! मुझे आपकी सेवाओं में रुचि है। कृपया अधिक जानकारी प्रदान करें।"
+  }
+};
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -10,35 +130,11 @@ export default function Contact() {
     message: ''
   });
 
+  const { language } = useLanguage();
+  const text = contactText[language];
+  
   const whatsappNumber = "+919413928862";
   const emergencyNumber = "+919828928862";
-
-  const contactInfo = [
-    {
-      icon: "📞",
-      title: "Phone Numbers",
-      details: [whatsappNumber],
-      color: "blue"
-    },
-    {
-      icon: "✉️",
-      title: "Email Address",
-      details: ["sureshsingh3413@gmail.com"], // Fixed email format
-      color: "yellow"
-    },
-    {
-      icon: "📍",
-      title: "Office Address",
-      details: ["Nokha Jodha ,Teh - jayal, Dist - Nagaur, Rajasthan, pincode - 341023"],
-      color: "purple"
-    },
-    {
-      icon: "⏰",
-      title: "Working Hours",
-      details: ["Monday - Sunday: 24/7", "Emergency Support Available"],
-      color: "green"
-    }
-  ];
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -49,7 +145,7 @@ export default function Contact() {
   };
 
   const handleWhatsAppClick = () => {
-    const text = "Hello! I'm interested in your services. Please provide more information.";
+    const text = contactText[language].initialWhatsappMessage;
     const whatsappUrl = `https://wa.me/${whatsappNumber.replace('+', '')}?text=${encodeURIComponent(text)}`;
     window.open(whatsappUrl, '_blank');
   };
@@ -58,13 +154,28 @@ export default function Contact() {
     e.preventDefault();
     
     // Prepare WhatsApp message from form data
-    let whatsappMessage = `*New Event Inquiry*\n\n`;
-    whatsappMessage += `*Name:* ${formData.name || 'Not provided'}\n`;
-    whatsappMessage += `*Email:* ${formData.email || 'Not provided'}\n`;
-    whatsappMessage += `*Phone:* ${formData.phone || 'Not provided'}\n`;
-    whatsappMessage += `*Event Type:* ${formData.eventType || 'Not specified'}\n`;
-    whatsappMessage += `*Message:* ${formData.message || 'No message provided'}\n\n`;
-    whatsappMessage += `Please respond at your earliest convenience.`;
+    let whatsappMessage = language === 'en' 
+      ? `*New Event Inquiry*\n\n` 
+      : `*नया कार्यक्रम पूछताछ*\n\n`;
+    
+    whatsappMessage += language === 'en' ? `*Name:* ` : `*नाम:* `;
+    whatsappMessage += `${formData.name || (language === 'en' ? 'Not provided' : 'प्रदान नहीं किया गया')}\n`;
+    
+    whatsappMessage += language === 'en' ? `*Email:* ` : `*ईमेल:* `;
+    whatsappMessage += `${formData.email || (language === 'en' ? 'Not provided' : 'प्रदान नहीं किया गया')}\n`;
+    
+    whatsappMessage += language === 'en' ? `*Phone:* ` : `*फोन:* `;
+    whatsappMessage += `${formData.phone || (language === 'en' ? 'Not provided' : 'प्रदान नहीं किया गया')}\n`;
+    
+    whatsappMessage += language === 'en' ? `*Event Type:* ` : `*कार्यक्रम प्रकार:* `;
+    whatsappMessage += `${formData.eventType || (language === 'en' ? 'Not specified' : 'निर्दिष्ट नहीं')}\n`;
+    
+    whatsappMessage += language === 'en' ? `*Message:* ` : `*संदेश:* `;
+    whatsappMessage += `${formData.message || (language === 'en' ? 'No message provided' : 'कोई संदेश नहीं')}\n\n`;
+    
+    whatsappMessage += language === 'en' 
+      ? `Please respond at your earliest convenience.`
+      : `कृपया अपनी सुविधानुसार जल्द से जल्द उत्तर दें।`;
     
     const whatsappUrl = `https://wa.me/${whatsappNumber.replace('+', '')}?text=${encodeURIComponent(whatsappMessage)}`;
     
@@ -130,7 +241,7 @@ export default function Contact() {
           </div>
           <div className="absolute -top-2 -right-2 w-6 h-6 bg-green-400 rounded-full flex items-center justify-center text-xs font-bold animate-ping opacity-75"></div>
           <div className="absolute -top-12 right-0 bg-gray-900 text-white px-3 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
-            Chat on WhatsApp
+            {text.whatsappTooltip}
           </div>
         </div>
       </div>
@@ -138,7 +249,7 @@ export default function Contact() {
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Title with glow effect */}
         <h1 className="text-5xl md:text-6xl font-bold text-center mb-12 animate-glow">
-          <span className="text-yellow-400">Contact Us</span>
+          <span className="text-yellow-400">{text.pageTitle}</span>
           <span className="block w-1/4 mx-auto h-1 bg-gradient-to-r from-transparent via-yellow-500 to-transparent mt-6 animate-pulse"></span>
         </h1>
 
@@ -146,13 +257,13 @@ export default function Contact() {
           {/* Contact Information */}
           <div className="space-y-8">
             <h2 className="text-3xl font-bold mb-8 text-white animate-fadeIn">
-              Get in Touch
+              {text.getInTouch}
               <div className="w-16 h-1 bg-gradient-to-r from-yellow-500 to-transparent mt-2"></div>
             </h2>
 
             {/* Contact Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {contactInfo.map((item, index) => (
+              {text.contactInfo.map((item, index) => (
                 <div 
                   key={index}
                   className="bg-gradient-to-br from-gray-900/80 to-black/70 backdrop-blur-sm rounded-xl p-6 border border-gray-700/50 hover:border-yellow-500/50 transition-all duration-300 hover:transform hover:scale-[1.02] hover:shadow-xl hover:shadow-yellow-500/10 group"
@@ -185,8 +296,8 @@ export default function Contact() {
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-2xl font-bold mb-2 text-white">Instant WhatsApp Support</h3>
-                  <p className="text-gray-300">Click to chat directly on WhatsApp</p>
+                  <h3 className="text-2xl font-bold mb-2 text-white">{text.whatsappButton}</h3>
+                  <p className="text-gray-300">{text.whatsappDescription}</p>
                 </div>
                 <div className="text-4xl animate-bounce group-hover:animate-none">💬</div>
               </div>
@@ -196,7 +307,7 @@ export default function Contact() {
           {/* Contact Form */}
           <div className="bg-gradient-to-br from-gray-900/80 to-black/70 backdrop-blur-sm rounded-2xl p-8 border border-gray-700/50 animate-fadeIn">
             <h2 className="text-3xl font-bold mb-8 text-white">
-              Send Us a Message
+              {text.formTitle}
               <div className="w-16 h-1 bg-gradient-to-r from-yellow-500 to-transparent mt-2"></div>
             </h2>
 
@@ -204,14 +315,14 @@ export default function Contact() {
               {/* Name Input */}
               <div className="group">
                 <label className="block text-gray-300 mb-2 group-hover:text-yellow-300 transition-colors">
-                  Your Name *
+                  {text.nameLabel}
                 </label>
                 <input
                   type="text"
                   name="name"
                   value={formData.name}
                   onChange={handleInputChange}
-                  placeholder="Enter your full name"
+                  placeholder={text.namePlaceholder}
                   className="w-full bg-gray-900/50 border border-gray-700/50 rounded-xl px-6 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-yellow-500/50 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-300 group-hover:border-yellow-500/30"
                   required
                 />
@@ -221,14 +332,14 @@ export default function Contact() {
               {/* Email Input */}
               <div className="group">
                 <label className="block text-gray-300 mb-2 group-hover:text-yellow-300 transition-colors">
-                  Email Address *
+                  {text.emailLabel}
                 </label>
                 <input
                   type="email"
                   name="email"
                   value={formData.email}
                   onChange={handleInputChange}
-                  placeholder="Enter your email"
+                  placeholder={text.emailPlaceholder}
                   className="w-full bg-gray-900/50 border border-gray-700/50 rounded-xl px-6 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-yellow-500/50 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-300 group-hover:border-yellow-500/30"
                   required
                 />
@@ -238,14 +349,14 @@ export default function Contact() {
               {/* Phone Input */}
               <div className="group">
                 <label className="block text-gray-300 mb-2 group-hover:text-yellow-300 transition-colors">
-                  Phone Number *
+                  {text.phoneLabel}
                 </label>
                 <input
                   type="tel"
                   name="phone"
                   value={formData.phone}
                   onChange={handleInputChange}
-                  placeholder="Enter your phone number"
+                  placeholder={text.phonePlaceholder}
                   className="w-full bg-gray-900/50 border border-gray-700/50 rounded-xl px-6 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-yellow-500/50 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-300 group-hover:border-yellow-500/30"
                   required
                 />
@@ -255,7 +366,7 @@ export default function Contact() {
               {/* Event Type Dropdown */}
               <div className="group">
                 <label className="block text-gray-300 mb-2 group-hover:text-yellow-300 transition-colors">
-                  Type of Event *
+                  {text.eventTypeLabel}
                 </label>
                 <select 
                   name="eventType"
@@ -264,12 +375,11 @@ export default function Contact() {
                   className="w-full bg-gray-900/50 border border-gray-700/50 rounded-xl px-6 py-4 text-white focus:outline-none focus:border-yellow-500/50 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-300 appearance-none group-hover:border-yellow-500/30"
                   required
                 >
-                  <option value="" className="bg-gray-900">Select event type</option>
-                  <option value="Wedding" className="bg-gray-900">Wedding</option>
-                  <option value="Birthday Party" className="bg-gray-900">Birthday Party</option>
-                  <option value="Corporate Event" className="bg-gray-900">Corporate Event</option>
-                  <option value="Bhagwat Katha/Ramayan Path" className="bg-gray-900">Bhagwat Katha/Ramayan Path</option>
-                  <option value="Other" className="bg-gray-900">Other</option>
+                  {text.eventOptions.map((option, index) => (
+                    <option key={index} value={option.value} className="bg-gray-900">
+                      {option.label}
+                    </option>
+                  ))}
                 </select>
                 <div className="h-1 w-0 group-focus-within:w-full bg-gradient-to-r from-yellow-500 to-transparent transition-all duration-500 mt-1"></div>
               </div>
@@ -277,13 +387,13 @@ export default function Contact() {
               {/* Message Textarea */}
               <div className="group">
                 <label className="block text-gray-300 mb-2 group-hover:text-yellow-300 transition-colors">
-                  Your Message *
+                  {text.messageLabel}
                 </label>
                 <textarea
                   name="message"
                   value={formData.message}
                   onChange={handleInputChange}
-                  placeholder="Tell us about your event requirements..."
+                  placeholder={text.messagePlaceholder}
                   rows="4"
                   className="w-full bg-gray-900/50 border border-gray-700/50 rounded-xl px-6 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-yellow-500/50 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-300 resize-none group-hover:border-yellow-500/30"
                   required
@@ -298,7 +408,7 @@ export default function Contact() {
                   className="relative w-full bg-gradient-to-r from-yellow-500 to-yellow-600 text-black font-bold text-lg py-5 rounded-xl hover:from-yellow-400 hover:to-yellow-500 transform hover:scale-[1.02] transition-all duration-300 animate-pulse-button shadow-[0_0_20px_rgba(250,204,21,0.3)] hover:shadow-[0_0_30px_rgba(250,204,21,0.5)] group"
                 >
                   <span className="relative z-10 flex items-center justify-center">
-                    Send via WhatsApp
+                    {text.submitButton}
                     <svg className="w-5 h-5 ml-3 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                     </svg>
@@ -306,7 +416,7 @@ export default function Contact() {
                   <div className="absolute inset-0 bg-yellow-400 rounded-xl blur opacity-50 group-hover:opacity-70 animate-ping-slow"></div>
                 </button>
                 <p className="text-gray-400 text-sm mt-2 text-center">
-                  Form data will be sent to WhatsApp for quick response
+                  {text.submitNote}
                 </p>
               </div>
             </form>
@@ -316,10 +426,10 @@ export default function Contact() {
         {/* Map/Area Section */}
         <div className="bg-gradient-to-r from-gray-900/60 to-gray-800/40 backdrop-blur-sm rounded-2xl p-8 border border-gray-700/50 mb-8 animate-fadeIn">
           <h2 className="text-3xl font-bold mb-6 text-white text-center">
-            Service Areas
+            {text.serviceAreasTitle}
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            {['Jayal', 'Didwana', 'Navi Nagaur', 'Nokha Jodha', 'ladunun', 'Nimbi-Jodha', 'Degana', 'All Nagaur cities and villages'].map((area, index) => (
+            {text.areas.map((area, index) => (
               <div 
                 key={index}
                 className="bg-gradient-to-b from-gray-800/60 to-gray-900/60 p-4 rounded-xl border border-gray-700/50 hover:border-yellow-500/50 transition-all duration-300 hover:transform hover:scale-105 group"
@@ -339,8 +449,8 @@ export default function Contact() {
           <div className="inline-flex items-center bg-gradient-to-r from-red-900/40 to-red-800/20 backdrop-blur-sm px-8 py-4 rounded-2xl border border-red-700/50 hover:border-red-500 hover:shadow-lg hover:shadow-red-500/20 transition-all duration-300 group">
             <div className="w-3 h-3 bg-red-500 rounded-full mr-3 animate-ping group-hover:animate-none"></div>
             <div>
-              <p className="text-xl font-bold">24/7 Emergency Support</p>
-              <p className="text-gray-300 group-hover:text-white transition-colors">Click to call: +91 9828928862</p>
+              <p className="text-xl font-bold">{text.emergencyTitle}</p>
+              <p className="text-gray-300 group-hover:text-white transition-colors">{text.emergencyPhone}</p>
             </div>
           </div>
         </div>

@@ -1,5 +1,66 @@
-"use client"
+"use client";
+import { useLanguage } from "../context/LanguageContext";
+
+const aboutText = {
+  en: {
+    pageTitle: "About Us",
+    mainDescription: "We are a professional event decoration and sound service provider. Our services include marriage light decoration, DJ floor, sound systems, generators (7.5kw to 62.5kw), Bhagwat Katha, Ramayan Path and other spiritual events.",
+    
+    // Service Cards
+    lightDecoration: "Light Decoration",
+    lightDesc: "Premium LED lighting, fairy lights, stage decoration, and venue illumination for weddings and special events.",
+    
+    soundSystems: "Sound Systems",
+    soundDesc: "Professional audio equipment, speakers, mixers, and sound engineering for crystal clear audio quality.",
+    
+    djServices: "DJ Services",
+    djDesc: "Professional DJs with custom playlists, lighting effects, and dance floor setup for unforgettable parties.",
+    
+    // Generator Section
+    generatorTitle: "Generator Capacity",
+    capacities: ['7.5KW', '15KW', '25KW', '37.5KW', '50KW', '62.5KW'],
+    
+    // Spiritual Events
+    spiritualTitle: "Spiritual Event Services",
+    bhagwatKatha: "Bhagwat Katha",
+    ramayanPath: "Ramayan Path",
+    otherSpiritual: "Other Spiritual Events",
+    
+    // CTA Button
+    ctaButton: "Contact Us for Booking"
+  },
+  hi: {
+    pageTitle: "हमारे बारे में",
+    mainDescription: "हम एक पेशेवर इवेंट डेकोरेशन और साउंड सेवा प्रदाता हैं। हमारी सेवाओं में शादी की लाइट सजावट, डीजे फ्लोर, साउंड सिस्टम, जनरेटर (7.5kw से 62.5kw), भागवत कथा, रामायण पाठ और अन्य आध्यात्मिक कार्यक्रम शामिल हैं।",
+    
+    // Service Cards
+    lightDecoration: "लाइट सजावट",
+    lightDesc: "शादियों और विशेष कार्यक्रमों के लिए प्रीमियम एलईडी लाइटिंग, फेयरी लाइट्स, स्टेज डेकोरेशन और वेन्यू इल्लुमिनेशन।",
+    
+    soundSystems: "साउंड सिस्टम",
+    soundDesc: "क्रिस्टल क्लियर ऑडियो क्वालिटी के लिए पेशेवर ऑडियो उपकरण, स्पीकर, मिक्सर और साउंड इंजीनियरिंग।",
+    
+    djServices: "डीजे सेवाएं",
+    djDesc: "अविस्मरणीय पार्टियों के लिए कस्टम प्लेलिस्ट, लाइटिंग इफेक्ट्स और डांस फ्लोर सेटअप के साथ पेशेवर डीजे।",
+    
+    // Generator Section
+    generatorTitle: "जनरेटर क्षमता",
+    capacities: ['7.5KW', '15KW', '25KW', '37.5KW', '50KW', '62.5KW'],
+    
+    // Spiritual Events
+    spiritualTitle: "आध्यात्मिक कार्यक्रम सेवाएं",
+    bhagwatKatha: "भागवत कथा",
+    ramayanPath: "रामायण पाठ",
+    otherSpiritual: "अन्य आध्यात्मिक कार्यक्रम",
+    
+    // CTA Button
+    ctaButton: "बुकिंग के लिए संपर्क करें"
+  }
+};
+
 export default function About() {
+  const { language } = useLanguage();
+
   return (
     <div className="relative min-h-screen bg-gradient-to-br from-black via-gray-900 to-black text-white px-8 py-20 overflow-hidden">
       
@@ -36,17 +97,14 @@ export default function About() {
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Title with glow effect */}
         <h1 className="text-5xl md:text-6xl font-bold text-yellow-400 mb-8 text-center animate-glow">
-          About Us
+          {aboutText[language].pageTitle}
           <span className="block w-1/3 mx-auto h-1 bg-gradient-to-r from-transparent via-yellow-500 to-transparent mt-6 animate-pulse"></span>
         </h1>
 
         {/* Main content with fade-in animation */}
         <div className="bg-gradient-to-b from-gray-900/60 to-gray-800/40 backdrop-blur-sm rounded-2xl p-8 md:p-12 border border-gray-700/50 shadow-2xl shadow-yellow-500/10 animate-fadeIn">
           <p className="text-xl md:text-2xl mb-10 text-center leading-relaxed">
-            We are a professional event decoration and sound service provider.
-            Our services include marriage light decoration, DJ floor,
-            sound systems, generators (7.5kw to 62.5kw),
-            Bhagwat Katha, Ramayan Path and other spiritual events.
+            {aboutText[language].mainDescription}
           </p>
 
           {/* Services Grid with Hover Effects */}
@@ -55,10 +113,10 @@ export default function About() {
             <div className="bg-gradient-to-br from-gray-800/80 to-gray-900/80 backdrop-blur-sm p-6 rounded-xl border border-gray-700/50 hover:border-yellow-500/50 transition-all duration-300 hover:transform hover:scale-[1.02] hover:shadow-xl hover:shadow-yellow-500/10 group">
               <div className="flex items-center mb-4">
                 <div className="w-4 h-4 bg-yellow-400 rounded-full mr-3 animate-pulse group-hover:animate-bounce"></div>
-                <h3 className="text-2xl font-semibold text-yellow-300">Light Decoration</h3>
+                <h3 className="text-2xl font-semibold text-yellow-300">{aboutText[language].lightDecoration}</h3>
               </div>
               <p className="text-gray-300">
-                Premium LED lighting, fairy lights, stage decoration, and venue illumination for weddings and special events.
+                {aboutText[language].lightDesc}
               </p>
             </div>
 
@@ -66,21 +124,21 @@ export default function About() {
             <div className="bg-gradient-to-br from-gray-800/80 to-gray-900/80 backdrop-blur-sm p-6 rounded-xl border border-gray-700/50 hover:border-blue-500/50 transition-all duration-300 hover:transform hover:scale-[1.02] hover:shadow-xl hover:shadow-blue-500/10 group">
               <div className="flex items-center mb-4">
                 <div className="w-4 h-4 bg-blue-500 rounded-full mr-3 animate-pulse group-hover:animate-bounce" style={{animationDelay: '0.2s'}}></div>
-                <h3 className="text-2xl font-semibold text-blue-300">Sound Systems</h3>
+                <h3 className="text-2xl font-semibold text-blue-300">{aboutText[language].soundSystems}</h3>
               </div>
               <p className="text-gray-300">
-                Professional audio equipment, speakers, mixers, and sound engineering for crystal clear audio quality.
+                {aboutText[language].soundDesc}
               </p>
             </div>
 
             {/* Service Card 3 */}
-            <div className="bg-gradient-to-br from-gray-800/80 to-gray-900/80 backdrop-blur-sm p-6 rounded-xl border border-gray-700/50 hover:border-purple-500/50 transition-all duration-300 hover:transform hover:scale-[1.02] hover:shadow-xl hover:shadow-purple-500/10 group">
+            <div className="bg-gradient-to-br from-gray-800/80 to-gray-900/80 backdrop-blur-sm p-6 rounded-xl border border-gray-700/50 hover:border-purple-500/50 transitionall duration-300 hover:transform hover:scale-[1.02] hover:shadow-xl hover:shadow-purple-500/10 group">
               <div className="flex items-center mb-4">
                 <div className="w-4 h-4 bg-purple-500 rounded-full mr-3 animate-pulse group-hover:animate-bounce" style={{animationDelay: '0.4s'}}></div>
-                <h3 className="text-2xl font-semibold text-purple-300">DJ Services</h3>
+                <h3 className="text-2xl font-semibold text-purple-300">{aboutText[language].djServices}</h3>
               </div>
               <p className="text-gray-300">
-                Professional DJs with custom playlists, lighting effects, and dance floor setup for unforgettable parties.
+                {aboutText[language].djDesc}
               </p>
             </div>
           </div>
@@ -90,11 +148,11 @@ export default function About() {
             <h2 className="text-3xl font-bold text-center mb-6 text-yellow-300">
               <span className="inline-flex items-center">
                 <div className="w-3 h-3 bg-green-500 rounded-full mr-2 animate-pulse"></div>
-                Generator Capacity
+                {aboutText[language].generatorTitle}
               </span>
             </h2>
             <div className="flex flex-wrap justify-center gap-6">
-              {['7.5KW', '15KW', '25KW', '37.5KW', '50KW', '62.5KW'].map((capacity, index) => (
+              {aboutText[language].capacities.map((capacity, index) => (
                 <div 
                   key={capacity}
                   className="relative group"
@@ -111,20 +169,20 @@ export default function About() {
           {/* Spiritual Events Section */}
           <div className="mt-12 text-center">
             <h2 className="text-3xl font-bold mb-6 text-white">
-              Spiritual Event Services
+              {aboutText[language].spiritualTitle}
             </h2>
             <div className="flex flex-wrap justify-center gap-8">
               <div className="flex items-center bg-gradient-to-r from-gray-800/60 to-gray-900/60 px-6 py-3 rounded-full border border-gray-600/50">
                 <div className="w-2 h-2 bg-green-400 rounded-full mr-3 animate-pulse"></div>
-                <span className="text-lg">Bhagwat Katha</span>
+                <span className="text-lg">{aboutText[language].bhagwatKatha}</span>
               </div>
               <div className="flex items-center bg-gradient-to-r from-gray-800/60 to-gray-900/60 px-6 py-3 rounded-full border border-gray-600/50">
                 <div className="w-2 h-2 bg-blue-400 rounded-full mr-3 animate-pulse"></div>
-                <span className="text-lg">Ramayan Path</span>
+                <span className="text-lg">{aboutText[language].ramayanPath}</span>
               </div>
               <div className="flex items-center bg-gradient-to-r from-gray-800/60 to-gray-900/60 px-6 py-3 rounded-full border border-gray-600/50">
                 <div className="w-2 h-2 bg-purple-400 rounded-full mr-3 animate-pulse"></div>
-                <span className="text-lg">Other Spiritual Events</span>
+                <span className="text-lg">{aboutText[language].otherSpiritual}</span>
               </div>
             </div>
           </div>
@@ -133,7 +191,7 @@ export default function About() {
           <div className="mt-12 text-center">
             <button className="relative bg-gradient-to-r from-yellow-500 to-yellow-600 text-black px-10 py-4 rounded-xl font-bold text-lg hover:from-yellow-400 hover:to-yellow-500 transform hover:scale-105 transition-all duration-300 animate-pulse-button shadow-[0_0_25px_rgba(250,204,21,0.3)] hover:shadow-[0_0_35px_rgba(250,204,21,0.5)] group">
               <span className="relative z-10 flex items-center justify-center">
-                Contact Us for Booking
+                {aboutText[language].ctaButton}
                 <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>

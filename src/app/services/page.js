@@ -1,43 +1,155 @@
-"use client"
+"use client";
+import { useLanguage } from "../context/LanguageContext";
+
+const servicesText = {
+  en: {
+    pageTitle: "Our Services",
+    
+    // Services Array
+    services: [
+      {
+        title: "Marriage & Party Light Decoration",
+        description: "Professional LED lighting, fairy lights, stage decoration, and venue illumination with custom designs.",
+        icon: "💡",
+        learnMore: "Learn More"
+      },
+      {
+        title: "DJ Floor & Dance Floor",
+        description: "Complete DJ setup with lighting effects, dance floors, and party atmosphere creation.",
+        icon: "🎵",
+        learnMore: "Learn More"
+      },
+      {
+        title: "Professional Sound System",
+        description: "High-quality audio equipment for crystal clear sound at any venue size.",
+        icon: "🔊",
+        learnMore: "Learn More"
+      },
+      {
+        title: "Bhagwat Katha & Ramayan Path",
+        description: "Complete spiritual event setup with traditional decor and audio systems.",
+        icon: "🕉️",
+        learnMore: "Learn More"
+      },
+      {
+        title: "Birthday & Retirement Events",
+        description: "Specialized decoration and sound for personal celebrations and milestone events.",
+        icon: "🎉",
+        learnMore: "Learn More"
+      },
+      {
+        title: "Silent & Non-Silent Generators",
+        description: "Power solutions from 7.5kw to 62.5kw for uninterrupted event power supply.",
+        icon: "⚡",
+        learnMore: "Learn More"
+      }
+    ],
+    
+    // Generator Section
+    generatorTitle: "Generator Capacity Range",
+    capacities: ['7.5KW', '15KW', '25KW', '37.5KW', '50KW', '62.5KW'],
+    powerGenerator: "Power Generator",
+    
+    // Why Choose Us Section
+    whyChooseUs: "Why Choose Our Services?",
+    features: [
+      { 
+        title: "Professional Team", 
+        desc: "Experienced professionals with 10+ years in event services", 
+        icon: "👨‍💼" 
+      },
+      { 
+        title: "Premium Equipment", 
+        desc: "Latest technology and well-maintained equipment", 
+        icon: "🔧" 
+      },
+      { 
+        title: "24/7 Support", 
+        desc: "Round the clock customer support and emergency services", 
+        icon: "📞" 
+      }
+    ],
+    
+    // CTA Section
+    ctaButton: "Book Your Event Now",
+    ctaDescription: "Contact us for customized packages and special offers"
+  },
+  hi: {
+    pageTitle: "हमारी सेवाएं",
+    
+    // Services Array
+    services: [
+      {
+        title: "शादी और पार्टी लाइट डेकोरेशन",
+        description: "कस्टम डिजाइन के साथ पेशेवर एलईडी लाइटिंग, फेयरी लाइट्स, स्टेज डेकोरेशन और वेन्यू इल्लुमिनेशन।",
+        icon: "💡",
+        learnMore: "और जानें"
+      },
+      {
+        title: "डीजे फ्लोर और डांस फ्लोर",
+        description: "लाइटिंग इफेक्ट्स, डांस फ्लोर और पार्टी वातावरण निर्माण के साथ पूर्ण डीजी सेटअप।",
+        icon: "🎵",
+        learnMore: "और जानें"
+      },
+      {
+        title: "पेशेवर साउंड सिस्टम",
+        description: "किसी भी वेन्यू साइज के लिए क्रिस्टल क्लियर साउंड के लिए उच्च गुणवत्ता वाले ऑडियो उपकरण।",
+        icon: "🔊",
+        learnMore: "और जानें"
+      },
+      {
+        title: "भागवत कथा और रामायण पाठ",
+        description: "पारंपरिक डेकोर और ऑडियो सिस्टम के साथ पूर्ण आध्यात्मिक कार्यक्रम सेटअप।",
+        icon: "🕉️",
+        learnMore: "और जानें"
+      },
+      {
+        title: "जन्मदिन और सेवानिवृत्ति कार्यक्रम",
+        description: "व्यक्तिगत उत्सवों और मील के पत्थर कार्यक्रमों के लिए विशेष सजावट और साउंड।",
+        icon: "🎉",
+        learnMore: "और जानें"
+      },
+      {
+        title: "साइलेंट और नॉन-साइलेंट जनरेटर",
+        description: "बिना रुकावट इवेंट पावर सप्लाई के लिए 7.5kw से 62.5kw तक की पावर सॉल्यूशंस।",
+        icon: "⚡",
+        learnMore: "और जानें"
+      }
+    ],
+    
+    // Generator Section
+    generatorTitle: "जनरेटर क्षमता सीमा",
+    capacities: ['7.5KW', '15KW', '25KW', '37.5KW', '50KW', '62.5KW'],
+    powerGenerator: "पावर जनरेटर",
+    
+    // Why Choose Us Section
+    whyChooseUs: "हमारी सेवाएं क्यों चुनें?",
+    features: [
+      { 
+        title: "पेशेवर टीम", 
+        desc: "इवेंट सेवाओं में 10+ वर्षों का अनुभव रखने वाले पेशेवर", 
+        icon: "👨‍💼" 
+      },
+      { 
+        title: "प्रीमियम उपकरण", 
+        desc: "नवीनतम तकनीक और अच्छी तरह से रखरखाव वाले उपकरण", 
+        icon: "🔧" 
+      },
+      { 
+        title: "24/7 समर्थन", 
+        desc: "राउंड द क्लॉक ग्राहक समर्थन और आपातकालीन सेवाएं", 
+        icon: "📞" 
+      }
+    ],
+    
+    // CTA Section
+    ctaButton: "अपना इवेंट अभी बुक करें",
+    ctaDescription: "कस्टमाइज्ड पैकेज और विशेष ऑफर्स के लिए हमसे संपर्क करें"
+  }
+};
+
 export default function Services() {
-  const services = [
-    {
-      title: "Marriage & Party Light Decoration",
-      description: "Professional LED lighting, fairy lights, stage decoration, and venue illumination with custom designs.",
-      icon: "💡",
-      color: "yellow"
-    },
-    {
-      title: "DJ Floor & Dance Floor",
-      description: "Complete DJ setup with lighting effects, dance floors, and party atmosphere creation.",
-      icon: "🎵",
-      color: "blue"
-    },
-    {
-      title: "Professional Sound System",
-      description: "High-quality audio equipment for crystal clear sound at any venue size.",
-      icon: "🔊",
-      color: "purple"
-    },
-    {
-      title: "Bhagwat Katha & Ramayan Path",
-      description: "Complete spiritual event setup with traditional decor and audio systems.",
-      icon: "🕉️",
-      color: "green"
-    },
-    {
-      title: "Birthday & Retirement Events",
-      description: "Specialized decoration and sound for personal celebrations and milestone events.",
-      icon: "🎉",
-      color: "pink"
-    },
-    {
-      title: "Silent & Non-Silent Generators",
-      description: "Power solutions from 7.5kw to 62.5kw for uninterrupted event power supply.",
-      icon: "⚡",
-      color: "orange"
-    }
-  ];
+  const { language } = useLanguage();
 
   return (
     <div className="relative min-h-screen bg-gradient-to-br from-black via-gray-900 to-black text-white px-8 py-20 overflow-hidden">
@@ -75,13 +187,13 @@ export default function Services() {
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Title with glow effect */}
         <h1 className="text-5xl md:text-6xl font-bold text-center mb-12 animate-glow">
-          <span className="text-yellow-400">Our Services</span>
+          <span className="text-yellow-400">{servicesText[language].pageTitle}</span>
           <span className="block w-1/4 mx-auto h-1 bg-gradient-to-r from-transparent via-yellow-500 to-transparent mt-6 animate-pulse"></span>
         </h1>
 
         {/* Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16 animate-fadeIn">
-          {services.map((service, index) => (
+          {servicesText[language].services.map((service, index) => (
             <div 
               key={index}
               className="group relative bg-gradient-to-br from-gray-900/80 to-black/80 backdrop-blur-sm rounded-2xl p-8 border border-gray-700/50 hover:border-yellow-500/50 transition-all duration-500 hover:transform hover:scale-[1.03] hover:shadow-2xl hover:shadow-yellow-500/10"
@@ -108,7 +220,7 @@ export default function Services() {
               
               {/* Hover Indicator */}
               <div className="flex items-center text-sm text-yellow-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <span>Learn More</span>
+                <span>{service.learnMore}</span>
                 <svg className="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
@@ -125,13 +237,13 @@ export default function Services() {
           <h2 className="text-3xl font-bold text-center mb-8 text-yellow-300">
             <span className="flex items-center justify-center">
               <div className="w-3 h-3 bg-yellow-400 rounded-full mr-3 animate-pulse"></div>
-              Generator Capacity Range
+              {servicesText[language].generatorTitle}
               <div className="w-3 h-3 bg-yellow-400 rounded-full ml-3 animate-pulse" style={{animationDelay: '0.5s'}}></div>
             </span>
           </h2>
           
           <div className="flex flex-wrap justify-center gap-4">
-            {['7.5KW', '15KW', '25KW', '37.5KW', '50KW', '62.5KW'].map((capacity, index) => (
+            {servicesText[language].capacities.map((capacity, index) => (
               <div 
                 key={capacity}
                 className="relative group"
@@ -146,7 +258,7 @@ export default function Services() {
                     <div className="w-2 h-2 bg-yellow-400 rounded-full mr-3 group-hover:animate-pulse"></div>
                     <span className="text-xl font-bold">{capacity}</span>
                   </div>
-                  <div className="text-sm text-gray-400 mt-2">Power Generator</div>
+                  <div className="text-sm text-gray-400 mt-2">{servicesText[language].powerGenerator}</div>
                 </div>
                 
                 {/* Hover glow effect */}
@@ -159,15 +271,11 @@ export default function Services() {
         {/* Why Choose Us Section */}
         <div className="bg-gradient-to-r from-gray-900/60 to-gray-800/40 backdrop-blur-sm rounded-2xl p-8 border border-gray-700/50 animate-fadeIn">
           <h2 className="text-3xl font-bold text-center mb-10 text-white">
-            Why Choose Our Services?
+            {servicesText[language].whyChooseUs}
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              { title: "Professional Team", desc: "Experienced professionals with 10+ years in event services", icon: "👨‍💼" },
-              { title: "Premium Equipment", desc: "Latest technology and well-maintained equipment", icon: "🔧" },
-              { title: "24/7 Support", desc: "Round the clock customer support and emergency services", icon: "📞" }
-            ].map((feature, index) => (
+            {servicesText[language].features.map((feature, index) => (
               <div 
                 key={index}
                 className="text-center group"
@@ -191,7 +299,7 @@ export default function Services() {
         <div className="mt-16 text-center animate-fadeIn">
           <button className="relative bg-gradient-to-r from-yellow-500 to-yellow-600 text-black px-12 py-5 rounded-xl font-bold text-lg hover:from-yellow-400 hover:to-yellow-500 transform hover:scale-105 transition-all duration-300 animate-pulse-button shadow-[0_0_25px_rgba(250,204,21,0.3)] hover:shadow-[0_0_35px_rgba(250,204,21,0.5)] group">
             <span className="relative z-10 flex items-center justify-center">
-              Book Your Event Now
+              {servicesText[language].ctaButton}
               <svg className="w-5 h-5 ml-3 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
@@ -200,7 +308,7 @@ export default function Services() {
           </button>
           
           <p className="mt-6 text-gray-400">
-            Contact us for customized packages and special offers
+            {servicesText[language].ctaDescription}
           </p>
         </div>
       </div>
