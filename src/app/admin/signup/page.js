@@ -94,7 +94,7 @@ export default function Signup() {
         }
 
         try {
-            const res = await fetch("http://localhost:8080/admin/register", {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/admin/register`, {
                 method: "POST",
                 body: formData
             });

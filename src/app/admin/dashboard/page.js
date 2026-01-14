@@ -17,7 +17,7 @@ export default function Dashboard() {
       return;
     }
 
-    fetch("http://localhost:8080/admin/profile", {
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/admin/profile`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

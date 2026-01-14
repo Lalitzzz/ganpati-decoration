@@ -66,7 +66,8 @@ const AddBookingModal = ({ onClose, onSuccess }) => {
         advance_paid: formData.advance_paid ? parseFloat(formData.advance_paid) : 0
       };
 
-      const response = await fetch("http://localhost:8080/bookings", {
+    //   const response = await fetch("http://localhost:8080/bookings", {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/bookings`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

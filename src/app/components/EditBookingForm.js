@@ -62,7 +62,7 @@ const EditBookingForm = ({ booking, onSave, onCancel }) => {
 
         try {
             const token = localStorage.getItem("adminToken");
-            const response = await fetch(`http://localhost:8080/bookings/${booking.id}`, {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/bookings/${booking.id}`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",

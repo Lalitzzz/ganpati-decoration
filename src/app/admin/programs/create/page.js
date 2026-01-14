@@ -28,7 +28,7 @@ export default function CreateProgram() {
         try {
 
             const token = localStorage.getItem("adminToken");
-            await fetch("http://localhost:8080/programs", {
+            await fetch(`${process.env.NEXT_PUBLIC_API_URL}/programs`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

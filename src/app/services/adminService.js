@@ -1,6 +1,7 @@
 // src/services/adminService.js
 
-const API_URL = "http://localhost:8080/admin";
+// const API_URL = "http://localhost:8080/admin";
+const API_URL = `${process.env.NEXT_PUBLIC_API_URL}/admin`;
 
 // 1. Get Admin Profile Details
 export const getAdminProfile = async (token) => {

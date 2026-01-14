@@ -44,7 +44,7 @@ export default function BookingsPage() {
             setLoading(true);
             const token = localStorage.getItem("adminToken");
 
-            const response = await fetch("http://localhost:8080/bookings", {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/bookings`, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                 },
@@ -101,7 +101,7 @@ export default function BookingsPage() {
 
         try {
             const token = localStorage.getItem("adminToken");
-            const response = await fetch(`http://localhost:8080/bookings/${id}`, {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/bookings/${id}`, {
                 method: "DELETE",
                 headers: {
                     Authorization: `Bearer ${token}`,

@@ -11,7 +11,7 @@ export default function EditProgram() {
     useEffect(() => {
         const fetchProgram = async () => {
             try {
-                const res = await fetch("http://localhost:8080/programs", {
+                const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/programs`, {
                     headers: {
                         Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
                     },
@@ -44,7 +44,7 @@ export default function EditProgram() {
         e.preventDefault()
 
         try {
-            await fetch(`http://localhost:8080/programs/${id}`, {
+            await fetch(`${process.env.NEXT_PUBLIC_API_URL}/programs/${id}`, {
 
                 method: "PUT",
 

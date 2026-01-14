@@ -30,7 +30,7 @@ export default function ProgramsPage() {
     const fetchPrograms = async () => {
         try {
             setLoading(true);
-            const res = await fetch("http://localhost:8080/programs", {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/programs`, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                 },
@@ -52,7 +52,7 @@ export default function ProgramsPage() {
 
 
         try {
-            await fetch(`http://localhost:8080/programs/${id}`, {
+            await fetch(`${process.env.NEXT_PUBLIC_API_URL}/programs/${id}`, {
                 method: "DELETE",
                 headers: {
                     Authorization: `Bearer ${token}`,
