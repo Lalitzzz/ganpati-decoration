@@ -81,7 +81,7 @@ export default function Dashboard() {
         <div className="bg-white shadow rounded p-6">
           <h2 className="text-xl font-semibold mb-2">Bookings</h2>
           <p>View customer bookings</p>
-          <button className="mt-4 bg-green-600 text-white px-3 py-2 rounded">
+          <button onClick={() => router.push("/admin/bookings")} className="mt-4 bg-green-600 text-white px-3 py-2 rounded">
             View
           </button>
         </div>
@@ -89,8 +89,8 @@ export default function Dashboard() {
         <div className="bg-white shadow rounded p-6">
           <h2 className="text-xl font-semibold mb-2">Profile</h2>
           <p>Admin account details</p>
-          <button className="mt-4 bg-gray-800 text-white px-3 py-2 rounded">
-            Edit
+          <button onClick={() => router.push("/admin/profile")}  className="mt-4 bg-gray-800 text-white px-3 py-2 rounded">
+            Manage
           </button>
         </div>
 
